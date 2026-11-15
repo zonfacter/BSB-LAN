@@ -45,6 +45,8 @@ const char RVA_ROOM_DIFF[] = RVA_ROOM_DIFF_TEXT;
 const char RVA_ADAPTATION[] = RVA_ADAPTATION_TEXT;
 const char RVA_PUMP_Q1[] = RVA_PUMP_Q1_TEXT;
 const char RVA_BURNER_K4[] = RVA_BURNER_K4_TEXT;
+const char RVA_BURNER_ON_TEMP[] = RVA_BURNER_ON_TEMP_TEXT;
+const char RVA_BURNER_OFF_TEMP[] = RVA_BURNER_OFF_TEMP_TEXT;
 const char RVA_DHW_PUMP_Q3[] = RVA_DHW_PUMP_Q3_TEXT;
 const char RVA_MODE[] = STR700_TEXT;
 // K panel test: upper continuous-operation button, chimney-sweep button inactive.

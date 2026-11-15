@@ -69,6 +69,8 @@ The default firmware table exposes these read-only K programs:
 | 5730.1 | `0500071E` | `00 00` storage tank sensor, `00 FF` storage tank thermostat |
 | 5770.1 | `05000930` | `00 00` configured single stage, `00 FF` configured two stages |
 | 8730.1 | `05000488` | Burner relay contact K4 at zero-based byte offset 0 |
+| 8730.2 | `05000944` | Calculated burner switch-on temperature, signed 16-bit /64 |
+| 8730.3 | `05000945` | Calculated burner switch-off temperature, signed 16-bit /64 |
 | 8820.1 | `05000488` | DHW charging pump relay contact Q3 at zero-based byte offset 3 |
 
 The K profile uses the same minute decoder as the M, which returned `00 06`
@@ -79,6 +81,14 @@ readings show the relay contacts and the configured pump overrun duration.
 The observed K reply `FF FF 00 FF 00 00 00 00` has K4 and Q3 on and Q1 off.
 For K at LPB destination 0, `/JQ=830.1!0,8730!0,8730.1!0,8820.1!0` also
 includes the previously supported Q1 contact.
+
+The related K catalog profile D0016682 uses `COzwValI16` with a factor of
+1/64 °C for both thresholds. In the live read on 2026-11-15 the payloads
+`00 09 80` and `00 0C 00` decoded to 38.0 °C and 48.0 °C. The leading
+`00` marks a valid scalar. The thresholds are values reported by the
+controller and can vary with operating conditions. Program 8730.1 reports
+the relay state. For K at LPB destination 0, query both thresholds with
+`/JQ=8730.2!0,8730.3!0`.
 
 The burner configuration describes the controller setting. Actual wiring and
 operation of a second stage require separate evidence. The read decoder retains

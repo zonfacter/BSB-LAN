@@ -5,6 +5,8 @@
 #define RVA_ADAPTATION_TEXT "Heating curve adaptation (controller line 71)"
 #define RVA_PUMP_Q1_TEXT "Pump relay contact Q1"
 #define RVA_BURNER_K4_TEXT "Burner relay contact K4"
+#define RVA_BURNER_ON_TEMP_TEXT "Calculated burner-on temperature"
+#define RVA_BURNER_OFF_TEMP_TEXT "Calculated burner-off temperature"
 #define RVA_DHW_PUMP_Q3_TEXT "DHW charging pump relay contact Q3"
 #define RVA_MODE_AUTO_TEXT "Automatic"
 #define RVA_MODE_MANUAL_TEXT "Manual"

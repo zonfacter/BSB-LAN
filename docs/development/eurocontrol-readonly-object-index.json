@@ -1646,7 +1646,7 @@
           "sample_quality": "valid"
         }
       ],
-      "status": "Read by external collector; not automatically added to firmware table."
+      "status": "Read by external collector and exposed as read-only K firmware program 8730.2."
     },
     {
       "family": 22,
@@ -1661,7 +1661,7 @@
           "sample_quality": "valid"
         }
       ],
-      "status": "Read by external collector; not automatically added to firmware table."
+      "status": "Read by external collector and exposed as read-only K firmware program 8730.3."
     },
     {
       "family": 22,

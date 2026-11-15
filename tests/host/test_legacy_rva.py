@@ -131,8 +131,8 @@ int main() {
     def test_default_profile_is_scoped_and_unverified_writes_are_readonly(self):
         default = (ROOT / "BSB_LAN/BSB_LAN_custom_defs.h.default").read_text(encoding="utf-8")
         rows = [line for line in default.splitlines() if line.startswith("{") and "DEV_022_254" in line]
-        self.assertEqual(len(rows), 11)
-        for number in ("700", "750", "750.1", "830.1", "5730.1", "5770.1", "8730.1", "8730", "8820.1"):
+        self.assertEqual(len(rows), 13)
+        for number in ("700", "750", "750.1", "830.1", "5730.1", "5770.1", "8730", "8730.1", "8730.2", "8730.3", "8820.1"):
             matching = [r for r in rows if re.search(r",\s*" + re.escape(number) + r"\s*,", r)]
             self.assertEqual(len(matching), 1)
             self.assertIn("FL_RONLY", matching[0])
@@ -240,6 +240,10 @@ int main() {
   CHECK(table[findLine(830.1)].cmd==0x05000BCC);
   CHECK(table[findLine(8730.1)].cmd==0x05000488);
   CHECK(table[findLine(8730.1)].flags==(FL_RONLY|FL_ENUM_0_1));
+  CHECK(table[findLine(8730.2)].cmd==0x05000944);
+  CHECK(table[findLine(8730.3)].cmd==0x05000945);
+  CHECK(table[findLine(8730.2)].type==VT_TEMP && table[findLine(8730.2)].flags==FL_RONLY);
+  CHECK(table[findLine(8730.3)].type==VT_TEMP && table[findLine(8730.3)].flags==FL_RONLY);
   CHECK(table[findLine(8820.1)].cmd==0x05000488);
   CHECK(table[findLine(8820.1)].flags==(FL_RONLY|FL_ENUM_3_1));
   CHECK(findLine(8740.1)==-1);
@@ -250,6 +254,7 @@ int main() {
   CHECK(findLine(5730.1)==-1 && findLine(5770.1)==-1);
   CHECK(table[findLine(830.1)].cmd==0x05000BCC);
   CHECK(findLine(8730.1)==-1 && findLine(8820.1)==-1);
+  CHECK(findLine(8730.2)==-1 && findLine(8730.3)==-1);
   CHECK(table[findLine(700)].cmd==0x05000074);
   CHECK(table[findLine(700)].enumstr==RVA_M_MODE_ENUM);
   CHECK(table[findLine(700)].enumstr_len==sizeof(RVA_M_MODE_ENUM));

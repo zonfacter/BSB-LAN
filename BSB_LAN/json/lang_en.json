@@ -8,6 +8,8 @@
   "RVA_DHW_THERMOSTAT_TEXT": "Storage tank thermostat",
   "RVA_BURNER_CONFIG_TEXT": "Configured burner stages",
   "RVA_BURNER_K4_TEXT": "Burner relay contact K4",
+  "RVA_BURNER_ON_TEMP_TEXT": "Calculated burner-on temperature",
+  "RVA_BURNER_OFF_TEMP_TEXT": "Calculated burner-off temperature",
   "RVA_DHW_PUMP_Q3_TEXT": "DHW charging pump relay contact Q3",
   "RVA_BURNER_SINGLE_TEXT": "Single stage",
   "RVA_BURNER_TWO_TEXT": "Two stages",

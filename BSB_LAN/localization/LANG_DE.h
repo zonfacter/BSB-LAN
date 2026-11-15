@@ -5,6 +5,8 @@
 #define RVA_ADAPTATION_TEXT "Heizkennlinien-Adaption (Reglerzeile 71)"
 #define RVA_PUMP_Q1_TEXT "Pumpenrelaiskontakt Q1"
 #define RVA_BURNER_K4_TEXT "Brennerrelaiskontakt K4"
+#define RVA_BURNER_ON_TEMP_TEXT "Berechnete Brenner-Einschalttemperatur"
+#define RVA_BURNER_OFF_TEMP_TEXT "Berechnete Brenner-Ausschalttemperatur"
 #define RVA_DHW_PUMP_Q3_TEXT "Speicherladepumpen-Relaiskontakt Q3"
 #define RVA_MODE_AUTO_TEXT "Automatik"
 #define RVA_MODE_MANUAL_TEXT "Handbetrieb"

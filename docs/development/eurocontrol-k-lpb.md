@@ -127,6 +127,8 @@ LPB family 22 / variant 254:
 | `5770.1` | Configured burner stages | Read only |
 | `8730` | Pump relay contact Q1 | Read only; normalized 0 or 1 |
 | `8730.1` | Reported burner relay contact K4 | Read only |
+| `8730.2` | Calculated burner switch-on temperature | Read only |
+| `8730.3` | Calculated burner switch-off temperature | Read only |
 | `8820.1` | Reported DHW charging pump relay contact Q3 | Read only |
 
 For example, `/JQ=700,726,750,750.1,760,8730` queries these programs on the

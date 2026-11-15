@@ -107,6 +107,10 @@ int main() {
   printFIXPOINT(frame,3,64,1); CHECK(std::string(decodedTelegram.value)=="23.0");
   frame[14]=0xFF;frame[15]=0xC0;
   printFIXPOINT(frame,3,64,1); CHECK(std::string(decodedTelegram.value)=="-1.0");
+  frame[14]=0x09;frame[15]=0x80; // K burner-on temperature
+  printFIXPOINT(frame,3,64,1); CHECK(std::string(decodedTelegram.value)=="38.0");
+  frame[14]=0x0C;frame[15]=0x00; // K burner-off temperature
+  printFIXPOINT(frame,3,64,1); CHECK(std::string(decodedTelegram.value)=="48.0");
   frame[13]=1;frame[14]=0;frame[15]=0; // actual room sensor is invalid, not zero degrees
   printFIXPOINT(frame,3,64,1); CHECK(std::string(decodedTelegram.value)=="---");
   decodedTelegram.error=0;
