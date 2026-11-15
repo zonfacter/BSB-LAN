@@ -122,9 +122,12 @@ LPB family 22 / variant 254:
 | `750` | Retained OEM gain KORR | Read only |
 | `750.1` | Room influence enabled, controller line 65 | Read only; normalized 0 or 1 |
 | `760` | Room switching differential, controller line 67 | Standard write protection applies; 0.5 to 4.0 K or `---` |
+| `830.1` | Configured pump overrun time in minutes | Read only |
 | `5730.1` | DHW demand source: storage tank sensor or thermostat | Read only |
 | `5770.1` | Configured burner stages | Read only |
 | `8730` | Pump relay contact Q1 | Read only; normalized 0 or 1 |
+| `8730.1` | Reported burner relay contact K4 | Read only |
+| `8820.1` | Reported DHW charging pump relay contact Q3 | Read only |
 
 For example, `/JQ=700,726,750,750.1,760,8730` queries these programs on the
 configured destination. Select the actual controller destination when using

@@ -131,8 +131,8 @@ int main() {
     def test_default_profile_is_scoped_and_unverified_writes_are_readonly(self):
         default = (ROOT / "BSB_LAN/BSB_LAN_custom_defs.h.default").read_text(encoding="utf-8")
         rows = [line for line in default.splitlines() if line.startswith("{") and "DEV_022_254" in line]
-        self.assertEqual(len(rows), 8)
-        for number in ("700", "750", "750.1", "5730.1", "5770.1", "8730"):
+        self.assertEqual(len(rows), 11)
+        for number in ("700", "750", "750.1", "830.1", "5730.1", "5770.1", "8730.1", "8730", "8820.1"):
             matching = [r for r in rows if re.search(r",\s*" + re.escape(number) + r"\s*,", r)]
             self.assertEqual(len(matching), 1)
             self.assertIn("FL_RONLY", matching[0])
@@ -200,6 +200,7 @@ enum { ''' + value_types + r''' };
 #define FL_DISABLE_05 1024
 #define FL_ENUM_2_1 ((2u<<16)|(1u<<20))
 #define FL_ENUM_0_1 ((0u<<16)|(1u<<20))
+#define FL_ENUM_3_1 ((3u<<16)|(1u<<20))
 #define FL_ENUM_1_1 ((1u<<16)|(1u<<20))
 #define DEFAULT_FLAG 0
 #define DEV_022_254 22,254
@@ -236,12 +237,19 @@ int main() {
   CHECK(table[findLine(8730)].type==VT_RAW_ONOFF);
   CHECK(table[findLine(5730.1)].cmd==0x0500071E);
   CHECK(table[findLine(5770.1)].cmd==0x05000930);
+  CHECK(table[findLine(830.1)].cmd==0x05000BCC);
+  CHECK(table[findLine(8730.1)].cmd==0x05000488);
+  CHECK(table[findLine(8730.1)].flags==(FL_RONLY|FL_ENUM_0_1));
+  CHECK(table[findLine(8820.1)].cmd==0x05000488);
+  CHECK(table[findLine(8820.1)].flags==(FL_RONLY|FL_ENUM_3_1));
   CHECK(findLine(8740.1)==-1);
   CHECK(table[findLine(710)].cmd==0x2D3D058E); // K keeps its existing generic row
   CHECK(findLine(8743)==-1);
   my_dev_fam=23;
   CHECK(table[findLine(8740.1)].cmd==0x2D00020B);
   CHECK(findLine(5730.1)==-1 && findLine(5770.1)==-1);
+  CHECK(table[findLine(830.1)].cmd==0x05000BCC);
+  CHECK(findLine(8730.1)==-1 && findLine(8820.1)==-1);
   CHECK(table[findLine(700)].cmd==0x05000074);
   CHECK(table[findLine(700)].enumstr==RVA_M_MODE_ENUM);
   CHECK(table[findLine(700)].enumstr_len==sizeof(RVA_M_MODE_ENUM));

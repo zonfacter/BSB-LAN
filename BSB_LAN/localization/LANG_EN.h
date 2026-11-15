@@ -4,6 +4,8 @@
 #define RVA_ROOM_DIFF_TEXT "Room switching differential (controller line 67)"
 #define RVA_ADAPTATION_TEXT "Heating curve adaptation (controller line 71)"
 #define RVA_PUMP_Q1_TEXT "Pump relay contact Q1"
+#define RVA_BURNER_K4_TEXT "Burner relay contact K4"
+#define RVA_DHW_PUMP_Q3_TEXT "DHW charging pump relay contact Q3"
 #define RVA_MODE_AUTO_TEXT "Automatic"
 #define RVA_MODE_MANUAL_TEXT "Manual"
 #define RVA_MODE_CONTINUOUS_TEXT "Continuous operation"

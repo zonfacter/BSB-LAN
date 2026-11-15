@@ -61,14 +61,24 @@ Notable configuration objects, read on K unless marked K/M:
 | `0500006D` (K/M) | Clock source | Own clock / LPB without remote setting / LPB with remote setting / master |
 | `05000082` (K/M) | Outside-temperature source | Two block fields: segment, device; no scalar validity prefix |
 
-The default firmware table exposes the first and third configuration objects
-above as read-only K programs. Both use the scalar state byte followed by the
-exact enum byte. Other fields in the inventory remain candidates for separate review.
+The default firmware table exposes these read-only K programs:
 
 | Firmware program | CoID | Decoded values |
 | --- | --- | --- |
+| 830.1 | `05000BCC` | Configured pump overrun time. K returned `00 05` for 5 min. |
 | 5730.1 | `0500071E` | `00 00` storage tank sensor, `00 FF` storage tank thermostat |
 | 5770.1 | `05000930` | `00 00` configured single stage, `00 FF` configured two stages |
+| 8730.1 | `05000488` | Burner relay contact K4 at zero-based byte offset 0 |
+| 8820.1 | `05000488` | DHW charging pump relay contact Q3 at zero-based byte offset 3 |
+
+The K profile uses the same minute decoder as the M, which returned `00 06`
+in the read on 2026-11-15. The eight-byte K relay block uses `00` for off and
+`FF` for on. The related K catalog profile D0016682 confirms the contact
+offsets. The same offsets serve different purposes in the M profile. These
+readings show the relay contacts and the configured pump overrun duration.
+The observed K reply `FF FF 00 FF 00 00 00 00` has K4 and Q3 on and Q1 off.
+For K at LPB destination 0, `/JQ=830.1!0,8730!0,8730.1!0,8820.1!0` also
+includes the previously supported Q1 contact.
 
 The burner configuration describes the controller setting. Actual wiring and
 operation of a second stage require separate evidence. The read decoder retains

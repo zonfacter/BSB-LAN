@@ -131,6 +131,11 @@ int main() {
   block[0]=0;block[1]=0xFF; // synthetic close direction, not a live observation
   CHECK(decodeRawRelayOnOff(block,8,(0u<<16)|(1u<<20),value) && value==0);
   CHECK(decodeRawRelayOnOff(block,8,(1u<<16)|(1u<<20),value) && value==1);
+  const uint8_t charging[8]={0xFF,0xFF,0x00,0xFF,0,0,0,0}; // observed K relay block
+  CHECK(decodeRawRelayOnOff(charging,8,(0u<<16)|(1u<<20),value) && value==1);
+  CHECK(decodeRawRelayOnOff(charging,8,(3u<<16)|(1u<<20),value) && value==1);
+  CHECK(decodeRawRelayOnOff(charging,8,(2u<<16)|(1u<<20),value) && value==0);
+  CHECK(!decodeRawRelayOnOff(charging,3,(3u<<16)|(1u<<20),value));
   return 0;
 }
 ''')

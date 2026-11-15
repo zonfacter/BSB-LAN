@@ -4,6 +4,8 @@
 #define RVA_ROOM_DIFF_TEXT "Schaltdifferenz Raum (Reglerzeile 67)"
 #define RVA_ADAPTATION_TEXT "Heizkennlinien-Adaption (Reglerzeile 71)"
 #define RVA_PUMP_Q1_TEXT "Pumpenrelaiskontakt Q1"
+#define RVA_BURNER_K4_TEXT "Brennerrelaiskontakt K4"
+#define RVA_DHW_PUMP_Q3_TEXT "Speicherladepumpen-Relaiskontakt Q3"
 #define RVA_MODE_AUTO_TEXT "Automatik"
 #define RVA_MODE_MANUAL_TEXT "Handbetrieb"
 #define RVA_MODE_CONTINUOUS_TEXT "Dauerbetrieb"
